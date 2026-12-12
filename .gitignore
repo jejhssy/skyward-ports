@@ -1,0 +1,5 @@
+*.img
+*.zip
+*.raw
+target/
+*.bin
