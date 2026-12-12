@@ -1,0 +1,27 @@
+[device]
+codename = "pgjm10"
+brand = "OPPO"
+model = "OPPO K10 5G"
+ab = true
+soc = { hans = "天玑8000-MAX", hant = "天璣8000-MAX", en = "Dimensity 8000-MAX" }
+os_version_prop = "ro.build.version.incremental"
+
+[display]
+width = 1080
+height = 2412
+density = 480
+diagonal = 6.59
+corner_radius = 80
+# The kernel makes no frame buffer node; the display is driven through
+# the kernel's own mode setting, at /dev/dri/card0.
+fb = false
+
+[modules]
+# The kernel modules the recovery reads live in the vendor ramdisk and on
+# the vendor partitions; the touchscreen is not needed to bring the
+# recovery up, only to use it.
+sources = ["vendor_boot", "vendor_dlkm", "vendor"]
+load = []
+
+[partitions]
+mounted = ["metadata", "persist"]

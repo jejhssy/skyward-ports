@@ -1,0 +1,55 @@
+[device]
+codename = "chopin"
+brand = "Redmi"
+model = "Redmi Note 10 Pro"
+ab = true
+soc = { hans = "天玑1100", hant = "天璣1100", en = "Dimensity 1100" }
+os_version_prop = "ro.build.version.incremental"
+
+[display]
+width = 1080
+height = 2400
+density = 440
+diagonal = 6.6
+corner_radius = 80
+# MediaTek's display driver keeps the bootloader's frame and drives it
+# through the simple framebuffer, as the stock recovery does.
+fb = true
+
+[modules]
+# The phone keeps its kernel modules on vendor; the touchscreen driver is
+# built into the kernel, so nothing has to be loaded for the screen.
+sources = ["vendor"]
+load = []
+
+# The data partition is metadated with the key vold keeps under the
+# directory its table names, and the key service and the credential service
+# both live behind the phone's TEE.
+[partitions]
+mounted = ["metadata", "persist"]
+
+# tee-supplicant has to be running before the key service can reach the
+# secure world, and the key service's own init section is disabled until
+# the TEE's service has said it is ready.
+[[service]]
+path = "/vendor/bin/tee-supplicant"
+user = "root"
+groups = ["root", "system"]
+
+
+# The nodes the TEE's driver makes carry the owner and mode the phone's own
+# init gives them.
+[[owners]]
+user = "system"
+group = "keystore"
+mode = 0o660
+paths = ["/dev/tee0"]
+
+[[owners]]
+user = "root"
+group = "root"
+mode = 0o660
+paths = ["/dev/teepriv0"]
+
+# tee-supplicant runs as root and reaches RPMB as it is, so the node is
+# left with the owner the kernel gives it.
